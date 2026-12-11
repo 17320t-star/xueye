@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的学业日历 · PAI 2026/27</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9c3d2e">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/favicon-64.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="学业日历">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🎓</span>
+    <div>
+      <h1>我的学业日历</h1>
+      <p class="sub">PAI · 企业艺术设计 · 三年制本科 · 2026/27 学年</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="timetable">📅 课表</button>
+    <button class="tab" data-view="credits">🎯 学分计划</button>
+    <button class="tab" data-view="contacts">📇 老师联系方式</button>
+    <button class="tab" data-view="calendar">🗓️ 大日历</button>
+    <button class="tab" data-view="settings">⚙️ 设置</button>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  数据来源：学院官方 <code>piani-studio.pdf</code>（PAI DAPL 06，第16页）、<code>calendario / orario / catalog 2026-27</code>、老师邮箱来自官网 <code>albertina-academy.it</code>。
+  标有 <span class="warn-chip">★ 已按你的说明修正</span> 的为你确认的改动。所有勾选、备注、邮箱与设置仅保存在本机浏览器中。
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// Service Worker 注册（仅在 https 或 localhost 下生效；file:// 下自动跳过）
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('SW 注册失败', e); });
+  });
+}
+</script>
+</body>
+</html>
